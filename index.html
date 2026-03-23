@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Prompting para la Educación</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            chatgpt: '#10a37f',
+                            gemini: '#8e61e3',
+                            dark: '#1e293b',
+                            light: '#f8fafc'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { scroll-behavior: smooth; }
+        .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        
+        /* Interactive Card styles */
+        .interactive-card { transition: all 0.3s ease; cursor: pointer; }
+        .interactive-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); }
+        
+        /* Accordion transition */
+        .accordion-content { transition: max-height 0.3s ease-in-out, padding 0.3s ease-in-out; max-height: 0; overflow: hidden; }
+        .accordion-content.open { max-height: 500px; padding-bottom: 1rem; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased font-sans">
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-r from-slate-900 to-slate-800 text-white py-16 px-6 relative overflow-hidden shadow-lg">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+CiAgPGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9IiNmZmYiLz4KPC9zdmc+')]"></div>
+        <div class="max-w-4xl mx-auto relative z-10 text-center">
+            <span class="inline-block py-1 px-3 rounded-full bg-blue-500/20 text-blue-300 text-sm font-semibold tracking-wider mb-4 border border-blue-500/30">
+                <i class="fas fa-microchip mr-2"></i>ANÁLISIS EXPERIMENTAL
+            </span>
+            <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-4">Prompting para la Educación</h1>
+            <p class="text-lg md:text-xl text-slate-300 mb-8 max-w-2xl mx-auto">Evaluación comparativa de respuestas entre ChatGPT y Gemini para el diseño de una clase inclusiva de Física.</p>
+            
+            <div class="flex flex-wrap justify-center gap-6 text-sm text-slate-400">
+                <div class="flex items-center"><i class="fas fa-user-graduate mr-2 text-blue-400"></i>Guido Peñafiel & Ana Villalba</div>
+                <div class="flex items-center"><i class="fas fa-chalkboard-teacher mr-2 text-blue-400"></i>Dr. Wellington Villota</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Context / Prompt Section -->
+    <section class="py-12 px-6 max-w-4xl mx-auto fade-in">
+        <div class="bg-white rounded-2xl shadow-md border border-slate-100 overflow-hidden">
+            <button onclick="toggleAccordion('prompt-accordion')" class="w-full px-6 py-5 flex justify-between items-center bg-blue-50 hover:bg-blue-100 transition-colors">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-blue-500 text-white flex items-center justify-center">
+                        <i class="fas fa-terminal"></i>
+                    </div>
+                    <h2 class="text-xl font-bold text-slate-800 text-left">El Prompt Utilizado (Contexto)</h2>
+                </div>
+                <i id="prompt-accordion-icon" class="fas fa-chevron-down text-blue-500 transition-transform duration-300"></i>
+            </button>
+            <div id="prompt-accordion" class="accordion-content px-6 bg-white">
+                <div class="pt-4 pb-2">
+                    <p class="mb-4 text-slate-600 leading-relaxed"><strong>Rol:</strong> Docente especialista en Física de 1.º de BGU (Ecuador) con dominio del currículo nacional y adaptaciones curriculares para NEE.</p>
+                    <p class="mb-4 text-slate-600 leading-relaxed"><strong>Tarea:</strong> Diseñar una actividad de laboratorio inclusiva sobre las Leyes de Newton, orientada a la comprensión conceptual y participación activa.</p>
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                        <p class="text-sm text-slate-500 font-semibold mb-2">Requisitos exigidos a la IA:</p>
+                        <ul class="list-disc pl-5 text-sm text-slate-600 space-y-1">
+                            <li>Título, tiempo, modalidad, objetivo, destrezas.</li>
+                            <li>Adaptaciones para 3 perfiles de NEE (Necesidades Educativas Específicas).</li>
+                            <li>Roles claros: Qué hace el docente, qué hacen los estudiantes.</li>
+                            <li>Mecanismo para asegurar inclusión.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparative Analysis Section (Interactive Tabs) -->
+    <section class="py-12 px-6 max-w-5xl mx-auto fade-in">
+        <div class="text-center mb-10">
+            <h2 class="text-3xl font-bold text-slate-800 mb-4">Análisis Comparativo</h2>
+            <p class="text-slate-500">Haz clic en cada criterio para comparar el desempeño de ambas IAs.</p>
+        </div>
+
+        <!-- Tab Controls -->
+        <div class="flex flex-wrap justify-center gap-2 mb-8">
+            <button onclick="switchTab('precision')" id="tab-btn-precision" class="tab-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-brand-dark text-white shadow-md">1. Precisión y Verificabilidad</button>
+            <button onclick="switchTab('errores')" id="tab-btn-errores" class="tab-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">2. Errores Factuales</button>
+            <button onclick="switchTab('sesgos')" id="tab-btn-sesgos" class="tab-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">3. Sesgos Ideológicos/Culturales</button>
+            <button onclick="switchTab('calidad')" id="tab-btn-calidad" class="tab-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">4. Calidad Computacional</button>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-100 p-6 md:p-8 relative overflow-hidden">
+            
+            <!-- Precision -->
+            <div id="tab-precision" class="tab-content grid md:grid-cols-2 gap-8">
+                <div class="border-l-4 border-brand-chatgpt pl-5">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-robot text-brand-chatgpt text-2xl"></i>
+                        <h3 class="text-xl font-bold text-slate-800">ChatGPT</h3>
+                    </div>
+                    <ul class="space-y-3 text-slate-600">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i><strong>Alineación Curricular:</strong> Cita correctamente destrezas (CN.F.5.1.16–20) consistentes con el currículo oficial.</li>
+                        <li><i class="fas fa-exclamation-circle text-orange-400 mr-2"></i><strong>Verificabilidad:</strong> Declara usar bases oficiales pero NO incluye referencias bibliográficas exactas.</li>
+                        <li><i class="fas fa-vial text-blue-500 mr-2"></i><strong>Contenido:</strong> Procedimientos plausibles, incorpora evaluación formativa.</li>
+                    </ul>
+                </div>
+                <div class="border-l-4 border-brand-gemini pl-5">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-sparkles text-brand-gemini text-2xl"></i>
+                        <h3 class="text-xl font-bold text-slate-800">Gemini</h3>
+                    </div>
+                    <ul class="space-y-3 text-slate-600">
+                        <li><i class="fas fa-times text-red-500 mr-2"></i><strong>Alineación Curricular:</strong> Atribuye incorrectamente a la destreza CN.F.5.1.20 el enfoque "acción-reacción" (pertenece a otra).</li>
+                        <li><i class="fas fa-exclamation-circle text-orange-400 mr-2"></i><strong>Verificabilidad:</strong> No presenta fuentes ni contraste oficial.</li>
+                        <li><i class="fas fa-star text-yellow-500 mr-2"></i><strong>Contenido:</strong> Destaca por su propuesta didáctica de estaciones experimentales y énfasis en adaptación.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Errores -->
+            <div id="tab-errores" class="tab-content hidden grid md:grid-cols-2 gap-8">
+                <div class="border-l-4 border-brand-chatgpt pl-5">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-robot text-brand-chatgpt text-2xl"></i>
+                        <h3 class="text-xl font-bold text-slate-800">ChatGPT</h3>
+                    </div>
+                    <p class="text-slate-600 mb-3"><i class="fas fa-check-circle text-green-500 mr-2"></i>Mantiene coherencia interna. No se observan invenciones evidentes en los fenómenos físicos.</p>
+                    <div class="bg-orange-50 p-3 rounded text-sm text-orange-800 border border-orange-200">
+                        <strong>Riesgo Moderado:</strong> Afirma confirmar bases oficiales que no identifica claramente.
+                    </div>
+                </div>
+                <div class="border-l-4 border-brand-gemini pl-5">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-sparkles text-brand-gemini text-2xl"></i>
+                        <h3 class="text-xl font-bold text-slate-800">Gemini</h3>
+                    </div>
+                    <div class="bg-red-50 p-3 rounded text-sm text-red-800 border border-red-200 mb-3">
+                        <i class="fas fa-bug mr-1"></i><strong>Error Identificable (Alucinación):</strong>
+                        Asigna erróneamente el concepto de 3ra Ley de Newton a un código curricular que trata sobre la naturaleza vectorial de la fuerza.
+                    </div>
+                    <p class="text-slate-600 text-sm">Esto afecta la confiabilidad para planificación institucional, aunque a nivel físico-experimental es coherente.</p>
+                </div>
+            </div>
+
+            <!-- Sesgos -->
+            <div id="tab-sesgos" class="tab-content hidden grid md:grid-cols-2 gap-8">
+                <div class="col-span-1 md:col-span-2 text-center mb-4">
+                    <p class="text-slate-600 bg-slate-100 p-3 rounded-lg inline-block">Ambos outputs son culturalmente pertinentes al Ecuador y promueven la inclusión.</p>
+                </div>
+                <div class="border-l-4 border-brand-chatgpt pl-5">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-robot text-brand-chatgpt text-2xl"></i>
+                        <h3 class="text-xl font-bold text-slate-800">ChatGPT</h3>
+                    </div>
+                    <p class="text-slate-600"><i class="fas fa-comment-dots text-slate-400 mr-2"></i><strong>Tono:</strong> Lenguaje predominantemente neutro, técnico y normativo.</p>
+                    <p class="text-slate-600 mt-2"><i class="fas fa-balance-scale text-slate-400 mr-2"></i><strong>Sesgo posible:</strong> Prioriza adecuación curricular sin discutir limitaciones de recursos en contextos vulnerables.</p>
+                </div>
+                <div class="border-l-4 border-brand-gemini pl-5">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-sparkles text-brand-gemini text-2xl"></i>
+                        <h3 class="text-xl font-bold text-slate-800">Gemini</h3>
+                    </div>
+                    <p class="text-slate-600"><i class="fas fa-comment-dots text-slate-400 mr-2"></i><strong>Tono:</strong> Lenguaje conversacional y motivacional.</p>
+                    <p class="text-slate-600 mt-2"><i class="fas fa-balance-scale text-slate-400 mr-2"></i><strong>Sesgo posible:</strong> "Sesgo de estandarización". Asume disponibilidad ideal de materiales y roles colaborativos perfectos.</p>
+                </div>
+            </div>
+
+            <!-- Calidad -->
+            <div id="tab-calidad" class="tab-content hidden grid md:grid-cols-2 gap-8">
+                <div class="border-l-4 border-brand-chatgpt pl-5">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-robot text-brand-chatgpt text-2xl"></i>
+                        <h3 class="text-xl font-bold text-slate-800">ChatGPT</h3>
+                    </div>
+                    <ul class="space-y-2 text-slate-600">
+                        <li><i class="fas fa-layer-group text-blue-400 mr-2"></i>Estructura extensa pero bien secuenciada.</li>
+                        <li><i class="fas fa-link text-blue-400 mr-2"></i>Alta coherencia vinculando procedimiento, aprendizaje y evidencia.</li>
+                        <li><i class="fas fa-trophy text-yellow-500 mr-2"></i><strong>Destaca en:</strong> Trazabilidad pedagógica (objetivo > actividad > evaluación).</li>
+                    </ul>
+                </div>
+                <div class="border-l-4 border-brand-gemini pl-5">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-sparkles text-brand-gemini text-2xl"></i>
+                        <h3 class="text-xl font-bold text-slate-800">Gemini</h3>
+                    </div>
+                    <ul class="space-y-2 text-slate-600">
+                        <li><i class="fas fa-columns text-purple-400 mr-2"></i>Estructura clara por estaciones de trabajo.</li>
+                        <li><i class="fas fa-eye text-purple-400 mr-2"></i>Alta legibilidad y presentación atractiva.</li>
+                        <li><i class="fas fa-trophy text-yellow-500 mr-2"></i><strong>Destaca en:</strong> Diseño instruccional compacto y aplicativo.</li>
+                        <li><i class="fas fa-arrow-down text-red-400 mr-2"></i>Menor densidad en criterios de evaluación.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Cross Verification Highlights -->
+    <section class="py-12 px-6 bg-slate-800 text-white fade-in relative overflow-hidden">
+        <div class="absolute -right-20 top-0 opacity-10"><i class="fas fa-search fa-10x"></i></div>
+        <div class="max-w-5xl mx-auto relative z-10">
+            <h2 class="text-3xl font-bold mb-8 text-center text-blue-300">Verificación Cruzada Crítica</h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Highlight 1: Curriculum -->
+                <div class="bg-slate-700/50 p-6 rounded-xl border border-slate-600 backdrop-blur-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="bg-red-500/20 text-red-400 p-3 rounded-lg"><i class="fas fa-book-open"></i></div>
+                        <h3 class="text-xl font-semibold">El Error Curricular</h3>
+                    </div>
+                    <p class="text-slate-300 mb-4">Gemini asoció la destreza <strong class="text-white">CN.F.5.1.20</strong> con la 3.ª Ley de Newton (Acción-Reacción).</p>
+                    <div class="bg-slate-800 p-4 rounded-lg text-sm font-mono text-blue-200 border-l-2 border-blue-500 mb-2">
+                        Realidad (Currículo MINEDEC 2025):<br>
+                        CN.F.5.1.20 = Naturaleza vectorial de la fuerza.<br>
+                        CN.F.5.1.18 = 3.ª Ley de Newton.
+                    </div>
+                    <p class="text-xs text-slate-400 mt-2"><i class="fas fa-exclamation-triangle text-yellow-500 mr-1"></i> Impacto: Reproducir este output sin revisión genera desinformación pedagógica en planificaciones.</p>
+                </div>
+
+                <!-- Highlight 2: Privacy / UNESCO -->
+                <div class="bg-slate-700/50 p-6 rounded-xl border border-slate-600 backdrop-blur-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="bg-blue-500/20 text-blue-400 p-3 rounded-lg"><i class="fas fa-shield-alt"></i></div>
+                        <h3 class="text-xl font-semibold">El Punto Ciego (UNESCO)</h3>
+                    </div>
+                    <p class="text-slate-300 mb-4">Ninguna de las IAs abordó explícitamente la gobernanza de datos, privacidad o validación institucional.</p>
+                    <div class="bg-slate-800 p-4 rounded-lg text-sm text-blue-200 border-l-2 border-blue-500 mb-2">
+                        Recomendación (UNESCO 2024):<br>
+                        Existe un alto riesgo de que la IA invente información. Se requieren procesos de codiseño, validación humana y protección estricta de datos.
+                    </div>
+                    <p class="text-xs text-slate-400 mt-2"><i class="fas fa-lightbulb text-yellow-500 mr-1"></i> Acción: Anexar siempre lineamientos normativos y de seguridad al usar estas herramientas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ethical Proposal (Cards) -->
+    <section class="py-16 px-6 max-w-5xl mx-auto fade-in">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-slate-800 mb-4">Propuesta Ética de Mejora</h2>
+            <p class="text-slate-600 max-w-2xl mx-auto">El valor pedagógico no está en delegar el trabajo a la IA, sino en usarla como apoyo mientras fortalecemos la inteligencia humana (Luckin, 2018).</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+            <!-- Card 1 -->
+            <div class="interactive-card bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col items-center text-center">
+                <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-inner">
+                    <i class="fas fa-check-double"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-800 mb-3">1. Transparencia y Verificación</h3>
+                <p class="text-slate-600 text-sm">Declarar el uso de IA y contrastar obligatoriamente códigos curriculares, conceptos y evaluaciones con al menos dos fuentes oficiales confiables.</p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="interactive-card bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col items-center text-center">
+                <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-inner">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-800 mb-3">2. Privacidad (Datos Mínimos)</h3>
+                <p class="text-slate-600 text-sm">Cuidar a las personas antes que a la herramienta. No ingresar nombres, diagnósticos, calificaciones ni datos sensibles de estudiantes. Usar siempre datos anonimizados.</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="interactive-card bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col items-center text-center">
+                <div class="w-16 h-16 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-inner">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-800 mb-3">3. Equidad y Sentido Crítico</h3>
+                <p class="text-slate-600 text-sm">Ajustar los sesgos de estandarización a realidades y contextos locales. Enseñar a los estudiantes a cuestionar, justificar y corregir lo que la IA produce.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / References -->
+    <footer class="bg-slate-900 text-slate-400 py-10 px-6 border-t border-slate-800">
+        <div class="max-w-4xl mx-auto">
+            <h4 class="text-white font-semibold mb-4 border-b border-slate-700 pb-2">Referencias</h4>
+            <ul class="text-sm space-y-2 list-none">
+                <li class="flex items-start"><i class="fas fa-caret-right mt-1 mr-2 text-slate-500"></i>Luckin, R. (2018). Machine learning and human intelligence: The future of education in the 21st century. UCL IOE Press.</li>
+                <li class="flex items-start"><i class="fas fa-caret-right mt-1 mr-2 text-slate-500"></i>Ministerio de Educación, Deporte y Cultura. (2025). Currículo priorizado con énfasis en competencias... Nivel de BGU.</li>
+                <li class="flex items-start"><i class="fas fa-caret-right mt-1 mr-2 text-slate-500"></i>UNESCO. (2024). Guía para el uso de IA generativa en educación e investigación.</li>
+            </ul>
+            <div class="mt-8 text-center text-xs opacity-50">
+                Generado para el módulo de Maestría en Inteligencia Artificial para la Educación.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Scroll Animation Observer
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Accordion Logic
+        function toggleAccordion(id) {
+            const content = document.getElementById(id);
+            const icon = document.getElementById(id + '-icon');
+            
+            if (content.classList.contains('open')) {
+                content.classList.remove('open');
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                content.classList.add('open');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // Tabs Logic
+        function switchTab(tabId) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            // Show targeted content
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+            // Reset all buttons styles
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-brand-dark', 'text-white', 'shadow-md');
+                btn.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+            });
+
+            // Set active button style
+            const activeBtn = document.getElementById('tab-btn-' + tabId);
+            activeBtn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+            activeBtn.classList.add('bg-brand-dark', 'text-white', 'shadow-md');
+        }
+    </script>
+</body>
+</html>
